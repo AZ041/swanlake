@@ -1,0 +1,763 @@
+
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30秒看懂天鵝湖｜羅德芭蕾舞團 30週年鉅獻</title>
+    <style>
+        /* Base Reset & Core Style */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+        }
+
+        body {
+            background-color: #0b0c10;
+            color: #f5f5f7;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Utility classes */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: #ffffff;
+            margin: 12px auto 0 auto;
+            opacity: 0.5;
+        }
+
+        /* --- Section 1: Hero --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle at center, #1a2230 0%, #0b0c10 70%);
+            position: relative;
+        }
+
+        .hero-preload-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 16px;
+            line-height: 1.4;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #8e8e93;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .btn-scroll {
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: transparent;
+            color: #ffffff;
+            padding: 12px 28px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border-radius: 2px;
+        }
+
+        .btn-scroll:hover {
+            background: #ffffff;
+            color: #0b0c10;
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        /* --- Section 2: Interactive Slider (Odette vs Odile) --- */
+        .interactive-slider-sec {
+            background: #000000;
+            border-top: 1px solid #1c1c1e;
+            border-bottom: 1px solid #1c1c1e;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            user-select: none;
+        }
+
+        .swan-side {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.5s ease;
+        }
+
+        .side-white {
+            left: 0;
+            background: #fafafa;
+            color: #1c1c1e;
+            z-index: 1;
+            width: 50%; /* JS will control this */
+            border-right: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .side-black {
+            right: 0;
+            background: #0b0c10;
+            color: #f5f5f7;
+            z-index: 0;
+            width: 100%;
+        }
+
+        .swan-content {
+            position: absolute;
+            width: 100vw;
+            max-width: 800px;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .side-white .swan-content {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .side-black .swan-content {
+            right: 50%;
+            transform: translateX(50%);
+        }
+
+        .swan-info-card {
+            width: 42%;
+            opacity: 0.9;
+        }
+
+        .swan-info-card h3 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .swan-info-card .alias {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            opacity: 0.6;
+        }
+
+        .swan-info-card p {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .swan-graphic {
+            width: 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Custom stylized vector swans using pure CSS/SVG shapes */
+        .swan-avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .side-white .swan-avatar {
+            background: #ffffff;
+            border: 2px solid #e5e5ea;
+        }
+        
+        .side-black .swan-avatar {
+            background: #1c1c1e;
+            border: 2px solid #2c2c2e;
+        }
+
+        /* Drag Handle Control */
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 40px;
+            height: 100%;
+            background: transparent;
+            cursor: ew-resize;
+            z-index: 10;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .handle-line {
+            width: 2px;
+            height: 100%;
+            background: #8e8e93;
+            position: relative;
+        }
+
+        .handle-button {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            background: #ffffff;
+            border: 2px solid #8e8e93;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            color: #1c1c1e;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .slider-instruction {
+            text-align: center;
+            padding: 15px 0;
+            font-size: 13px;
+            color: #8e8e93;
+            background: #050505;
+            letter-spacing: 1px;
+        }
+
+        /* --- Section 3: Click to Unlock (Duet Decoding) --- */
+        .duet-section {
+            background: #121318;
+        }
+
+        .duet-stage {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 380px;
+            margin: 0 auto;
+            background: radial-gradient(circle at center, #1c1e24 0%, #121318 100%);
+            border-radius: 8px;
+            border: 1px solid #2c2c2e;
+            overflow: hidden;
+        }
+
+        /* Center Art Mockup */
+        .duet-art {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .duet-icon {
+            font-size: 80px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Interactive Nodes */
+        .hotspot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .hotspot::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #ffffff;
+            border-radius: 50%;
+        }
+
+        .hotspot:hover, .hotspot.active {
+            background: rgba(255,255,255,0.6);
+            box-shadow: 0 0 15px #ffffff;
+            transform: scale(1.2);
+        }
+
+        .node-arms { top: 38%; left: 35%; }
+        .node-feet { top: 72%; left: 52%; }
+        .node-prince { top: 42%; left: 62%; }
+
+        /* Popover description text box */
+        .decode-panel {
+            min-height: 80px;
+            background: #1c1d24;
+            border: 1px solid #2c2c2e;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .decode-panel h4 {
+            font-size: 16px;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .decode-panel p {
+            font-size: 14px;
+            color: #a1a1aa;
+            line-height: 1.6;
+        }
+
+        /* --- Section 4: Birds Cards (Horizontal Viewports) --- */
+        .birds-section {
+            background: #0b0c10;
+        }
+
+        .birds-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .bird-card {
+            background: #121318;
+            border: 1px solid #1c1c1e;
+            padding: 30px 20px;
+            border-radius: 4px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .bird-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .bird-emoji {
+            font-size: 40px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .bird-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .bird-card p {
+            font-size: 13px;
+            color: #8e8e93;
+            line-height: 1.6;
+        }
+
+        /* --- Section 5: CTA --- */
+        .cta-section {
+            background: linear-gradient(to bottom, #0b0c10 0%, #000000 100%);
+            text-align: center;
+            border-top: 1px solid #1c1c1e;
+            padding: 80px 20px;
+        }
+
+        .info-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 6px 16px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            color: #8e8e93;
+            border-radius: 20px;
+        }
+
+        .cta-section h2 {
+            font-size: 26px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .cta-section .sub {
+            font-size: 15px;
+            color: #8e8e93;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .ticket-box {
+            background: #121318;
+            border: 1px solid #2c2c2e;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 6px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .ticket-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            border-bottom: 1px dashed #2c2c2e;
+            padding-bottom: 12px;
+        }
+        .ticket-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .ticket-label { color: #8e8e93; }
+        .ticket-value { color: #ffffff; font-weight: 500; }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .btn-main {
+            display: block;
+            background: #ffffff;
+            color: #000000;
+            padding: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-main:hover {
+            background: #e5e5ea;
+            box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+        }
+
+        .btn-sub {
+            display: block;
+            background: transparent;
+            color: #8e8e93;
+            border: 1px solid #2c2c2e;
+            padding: 14px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-sub:hover {
+            color: #ffffff;
+            border-color: #8e8e93;
+        }
+
+        .footer-text {
+            margin-top: 60px;
+            font-size: 11px;
+            color: #3a3a3c;
+            letter-spacing: 1px;
+            line-height: 1.8;
+        }
+
+        /* Responsive Layout fixes */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 26px; }
+            .slider-wrapper { height: 450px; }
+            .swan-content { padding: 0 20px; }
+            .swan-info-card h3 { font-size: 20px; }
+            .swan-info-card p { font-size: 13px; }
+            .swan-avatar { width: 110px; height: 110px; font-size: 44px; }
+            .birds-grid { grid-template-columns: 1fr; gap: 16px; }
+            .ticket-box { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-preload-bg"></div>
+        <div class="info-badge">羅德芭蕾舞團 創團30週年鉅獻</div>
+        <h1>看懂芭蕾，不需要懂法文</h1>
+        <p>30秒去密碼化解密，親臨現場感受愛與背叛的經典</p>
+        <a href="#explore" class="btn-scroll">開始滑動解密</a>
+    </section>
+
+    <section id="explore" class="interactive-slider-sec">
+        <div class="slider-instruction">左右拖曳中央控制桿，切換黑白視界</div>
+        <div class="slider-wrapper" id="sliderWrapper">
+            
+            <div class="swan-side side-black">
+                <div class="swan-content">
+                    <div class="swan-info-card" style="margin-left: auto; text-align: right;">
+                        <h3>黑天鵝奧吉莉雅</h3>
+                        <div class="alias">Odile</div>
+                        <p>魅惑、欺騙、頭戴邪惡冠冕。她是那個撕開現實，讓你徹底清醒的掠奪者。</p>
+                    </div>
+                    <div class="swan-graphic" style="order: -1;">
+                        <div class="swan-avatar">🪶</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swan-side side-white" id="whiteSwanSide">
+                <div class="swan-content">
+                    <div class="swan-info-card">
+                        <h3>白天鵝奧杰塔</h3>
+                        <div class="alias">Odette</div>
+                        <p>善良、溫柔、頭戴純白皇冠。她是那個在愛裡交付全部信任的化身。</p>
+                    </div>
+                    <div class="swan-graphic">
+                        <div class="swan-avatar"> Swan </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-handle" id="sliderHandle">
+                <div class="handle-line">
+                    <div class="handle-button">↔</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="duet-section">
+        <div class="container">
+            <h2 class="section-title">肢體在哭泣？解密雙人舞</h2>
+            <p style="text-align: center; font-size: 14px; color: #8e8e93; margin-bottom: 30px;">點擊舞台上的發光感應點，解鎖動作背後的真實情緒</p>
+            
+            <div class="duet-stage">
+                <div class="duet-art">
+                    <div class="duet-icon">🩰</div>
+                </div>
+
+                <div class="hotspot node-arms active" data-target="arms"></div>
+                <div class="hotspot node-feet" data-target="feet"></div>
+                <div class="hotspot node-prince" data-target="prince"></div>
+            </div>
+
+            <div class="decode-panel" id="decodePanel">
+                <h4 id="decodeTitle">點擊上方發光點</h4>
+                <p id="decodeText">揭開優美弧度之下，藏著什麼樣的白話真心話。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="birds-section">
+        <div class="container">
+            <h2 class="section-title">劇場鳥類大圖鑑</h2>
+            
+            <div class="birds-grid">
+                <div class="bird-card">
+                    <span class="bird-emoji">🦉</span>
+                    <h3>羅斯巴特大師</h3>
+                    <p>終極大惡魔。不合腳的鞋、不對的人、擺脫不掉的詛咒，生活裡多的是這種角色。</p>
+                </div>
+                <div class="bird-card">
+                    <span class="bird-emoji">🕊️</span>
+                    <h3>四小天鵝</h3>
+                    <p>芭蕾界的頂級女團。考驗的不是個人炫技，而是四人手拉手、極致默契的同步率。</p>
+                </div>
+                <div class="bird-card">
+                    <span class="bird-emoji">🦅</span>
+                    <h3>宮廷侍從</h3>
+                    <p>大型派對裡的氣氛組。穿著華麗的異國鳥類羽毛，掩蓋著宮廷內部的虛偽與權謀。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>在螢幕前看30秒，不如在劇場震撼3小時</h2>
+            <p class="sub">古典四幕全本《天鵝湖》，中南部難得一見的大製作</p>
+            
+            <div class="ticket-box">
+                <div class="ticket-row">
+                    <span class="ticket-label">演出時間</span>
+                    <span class="ticket-value">2026 / 05 / 23 (六) 19:30</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">演出地點</span>
+                    <span class="ticket-value">嘉義縣表演藝術中心演藝廳</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">青年福利</span>
+                    <span class="ticket-value" style="color: #ff453a;">文化幣限量 300元指定席 / 5折自由席</span>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <a href="https://www.opentix.life/event/2029036664480727041" target="_blank" class="btn-main">青年專屬：用文化幣搶300元席次</a>
+                <a href="https://www.opentix.life/event/2029036664480727041" target="_blank" class="btn-sub">一般購票：親臨現場的震撼</a>
+            </div>
+
+            <div class="footer-text">
+                主辦單位 ｜ 羅德芭蕾舞團、羅德表演藝術劇場、嘉義縣表演藝術中心<br>
+                指導單位 ｜ 嘉義縣文化觀光局
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 1. Interactive Slider Logic
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        const whiteSwanSide = document.getElementById('whiteSwanSide');
+        const sliderHandle = document.getElementById('sliderHandle');
+
+        let isDragging = false;
+
+        function updateSlider(clientX) {
+            const rect = sliderWrapper.getBoundingClientRect();
+            let offsetX = clientX - rect.left;
+            if (offsetX < 0) offsetX = 0;
+            if (offsetX > rect.width) offsetX = rect.width;
+            
+            const percentage = (offsetX / rect.width) * 100;
+            whiteSwanSide.style.width = percentage + '%';
+            sliderHandle.style.left = percentage + '%';
+        }
+
+        // Mouse Events
+        sliderHandle.addEventListener('mousedown', () => isDragging = true);
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            updateSlider(e.clientX);
+        });
+
+        // Touch Events (Mobile)
+        sliderHandle.addEventListener('touchstart', () => isDragging = true);
+        window.addEventListener('touchend', () => isDragging = false);
+        window.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            if (e.touches.length > 0) {
+                updateSlider(e.touches[0].clientX);
+            }
+        });
+
+
+        // 2. Click to Unlock Nodes Logic
+        const hotspots = document.querySelectorAll('.hotspot');
+        const decodeTitle = document.getElementById('decodeTitle');
+        const decodeText = document.getElementById('decodeText');
+
+        const dataContent = {
+            arms: {
+                title: "下垂的雙臂 = 肢體在哭泣",
+                text: "這在舞劇中絕非單純展現身體柔軟度。無力下垂並向後延展的雙臂，模仿的是天鵝被折斷翅膀的痛苦，是用全身肢體向命運哀悼。"
+            },
+            feet: {
+                title: "顫抖的碎步 = 面對宿命的掙扎",
+                text: "天鵝公主不斷用足尖進行極快速的碎步倒退，不是為了好看，那是在強大的詛咒與黑巫師的威脅面前，內心極度恐懼卻無路可退的靈魂掙扎。"
+            },
+            prince: {
+                title: "王子的托舉 = 渴望依靠卻被囚禁",
+                text: "雙人舞中看似極致溫柔的情感托舉，實質上暗示了白天鵝極度渴望依附救贖，卻也同時被現實與宿命牢牢鎖死的無奈困局。"
+            }
+        };
+
+        // Initialize first active state text
+        decodeTitle.innerText = dataContent.arms.title;
+        decodeText.innerText = dataContent.arms.text;
+
+        hotspots.forEach(spot => {
+            spot.addEventListener('click', function() {
+                // Remove active class from all
+                hotspots.forEach(s => s.classList.remove('active'));
+                // Add to clicked
+                this.classList.add('active');
+                
+                // Change Content with smooth crossfade effect
+                const target = this.getAttribute('data-target');
+                decodeTitle.style.opacity = 0;
+                decodeText.style.opacity = 0;
+                
+                setTimeout(() => {
+                    decodeTitle.innerText = dataContent[target].title;
+                    decodeText.innerText = dataContent[target].text;
+                    decodeTitle.style.opacity = 1;
+                    decodeText.style.opacity = 1;
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
+"""
+
